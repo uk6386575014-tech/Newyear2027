@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027 | आपके लिए एक खास संदेश</title>
+<meta property="og:title" content="🎁 आपके लिए New Year 2027 का सरप्राइज़">
+<meta property="og:description" content="खोलकर देखिए, फिर अपने नाम से भेजिए।">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:linear-gradient(#14104a,#4b1763 70%,#8a2456);min-height:100vh;color:#fff;font-family:'Baloo 2',sans-serif;text-align:center}
+canvas{position:fixed;inset:0;pointer-events:none}
+main{position:relative;max-width:440px;margin:auto;padding:16px}
+.from{font-size:30px;color:#ffd35c;font-weight:800;overflow-wrap:anywhere}
+h1{font-size:54px;line-height:1.15;margin:8px 0;text-shadow:0 0 24px #ff5fa2}
+p{font-size:20px}
+.ad{min-height:100px;border:1px dashed #ffffff66;border-radius:8px;margin:18px 0;display:flex;align-items:center;justify-content:center;font-size:14px;opacity:.7}
+input,button{box-sizing:border-box;width:100%;font:800 19px 'Baloo 2',sans-serif;border:0;border-radius:30px;padding:13px;margin:6px 0}
+input{text-align:center}
+button{background:#ffd35c;color:#2a0d3d;cursor:pointer}
+#wa{background:#25d366;color:#052e16}
+#left{font-size:24px;color:#ffd35c}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+  <div class="ad">विज्ञापन 1 (यहाँ अपना ad code लगाएँ)</div>
+  <div class="from" id="from"></div>
+  <p id="says">आपके लिए खास शुभकामना</p>
+  <h1>Happy New Year 2027 🎉</h1>
+  <p>नया साल आपके घर में खुशियाँ, सेहत और तरक्की लेकर आए।</p>
+  <p id="left"></p>
+  <div class="ad">विज्ञापन 2</div>
+  <p>अब अपने नाम से अपनों को भेजिए 👇</p>
+  <input id="name" maxlength="30" placeholder="अपना नाम लिखें" aria-label="अपना नाम">
+  <button id="wa">WhatsApp पर भेजें</button>
+  <button id="copy">Link कॉपी करें</button>
+  <p id="msg" role="status"></p>
+  <div class="ad">विज्ञापन 3</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const n=(new URLSearchParams(location.search).get('n')||'').slice(0,30);
+if(n){$('from').textContent=n;$('says').textContent='की तरफ़ से आपको और आपके परिवार को';}
+
+function link(){
+  const name=$('name').value.trim();
+  if(!name){$('msg').textContent='पहले अपना नाम लिखें।';$('name').focus();return null;}
+  $('msg').textContent='';
+  return location.origin+location.pathname+'?n='+encodeURIComponent(name);
+}
+$('wa').onclick=()=>{const u=link();if(u)location.href='https://wa.me/?text='+encodeURIComponent('🎁 '+$('name').value.trim()+' ने आपके लिए New Year सरप्राइज़ भेजा है, खोलिए 👇\n'+u);};
+$('copy').onclick=()=>{const u=link();if(u)navigator.clipboard.writeText(u).then(()=>$('msg').textContent='Link कॉपी हो गया।').catch(()=>$('msg').textContent=u);};
+
+function tick(){
+  const d=new Date(2027,0,1)-new Date();
+  $('left').textContent=d>0?`⏳ ${Math.floor(d/864e5)} दिन ${Math.floor(d/36e5)%24} घंटे ${Math.floor(d/6e4)%60} मिनट ${Math.floor(d/1e3)%60} सेकंड बाकी`:'🥳 नया साल आ गया!';
+}
+tick();setInterval(tick,1000);
+
+const c=$('c'),x=c.getContext('2d');let p=[];
+function size(){c.width=innerWidth;c.height=innerHeight}
+size();onresize=size;
+function burst(){
+  const a=Math.random()*c.width,b=Math.random()*c.height*.6,h=Math.random()*360;
+  for(let i=0;i<50;i++){const t=i/50*6.283,s=1+Math.random()*3;p.push({x:a,y:b,vx:Math.cos(t)*s,vy:Math.sin(t)*s,l:70,h});}
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(()=>{if(!document.hidden)burst()},900);
+  (function draw(){
+    x.clearRect(0,0,c.width,c.height);
+    p=p.filter(q=>q.l-->0);
+    for(const q of p){q.x+=q.vx;q.y+=q.vy;q.vy+=.03;x.fillStyle=`hsla(${q.h},100%,65%,${q.l/70})`;x.fillRect(q.x,q.y,3,3);}
+    requestAnimationFrame(draw);
+  })();
+}
+</script>
+</body>
+</html>
